@@ -1,0 +1,13 @@
+﻿@{
+    ViewBag.Title = "Live Camera";
+}
+
+<h2>Live Camera Recognition</h2>
+
+<img id="cam" src="@Url.Action("Live", "Camera")" width="640" height="480" style="border:3px solid #00ffcc; border-radius:10px;" />
+
+<script>
+    setInterval(function () {
+        document.getElementById("cam").src = '@Url.Action("Live", "Camera")' + "?" + new Date().getTime();
+    }, 200); // 200ms refresh
+</script>
